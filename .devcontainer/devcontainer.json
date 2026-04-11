@@ -1,0 +1,19 @@
+{
+  "name": "Yan's Personalization Lab",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  },
+  "forwardPorts": [8000, 8501],
+  "postCreateCommand": "pip install -r requirements.txt",
+  "portsAttributes": {
+    "8501": {
+      "label": "Streamlit UI",
+      "onAutoForward": "openPreview"
+    }
+  }
+}

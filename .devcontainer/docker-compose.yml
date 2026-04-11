@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/python:3.11
+    volumes:
+      - ..:/workspaces:cached
+    network_mode: service:db # Direct connection to DB container
+    command: sleep infinity
+
+  db:
+    image: amazon/dynamodb-local
+    ports:
+      - "8000:8000"
