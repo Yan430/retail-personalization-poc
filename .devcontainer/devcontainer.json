@@ -1,19 +1,21 @@
 {
   "name": "Yan's Personalization Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm", 
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
-  "workspaceFolder": "/workspaces",
-  "customizations": {
-    "vscode": {
-      "extensions": ["ms-python.python"]
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+        "version": "latest",
+        "moby": false
     }
   },
   "forwardPorts": [8000, 8501],
-  "postCreateCommand": "pip install -r requirements.txt",
   "portsAttributes": {
     "8501": {
       "label": "Streamlit UI",
       "onAutoForward": "openPreview"
     }
-  }
+  },
+  "postCreateCommand": "pip install -r requirements.txt"
 }
