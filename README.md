@@ -14,6 +14,15 @@ The fastest way to review this POC is through GitHub Codespaces. It will automat
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/YOUR_USERNAME/YOUR_REPO_NAME)
 
+# Retail Personalization POC
+To run this interactive demo in a cloud environment:
+1. Click the button below to launch a GitHub Codespace.
+2. Once the terminal is ready, run `docker-compose up -d`.
+3. Run `streamlit run app.py`.
+4. Open the link provided in the terminal or the Ports tab.
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Yan430/retail-personalization-poc)
+
 ## 🛠️ Local Development Setup
 If you prefer to run this on your local Ubuntu/Linux environment:
 
