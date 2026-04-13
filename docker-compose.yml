@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      # Use '.' to point to the current DynamoDB folder
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    tty: true
+    stdin_open: true
+    volumes:
+      # Mount the current folder to the workspaces directory
+      - .:/workspaces/DynamoDB:cached
+    environment:
+      - DYNAMODB_HOST=http://dynamodb-local:8000
+      - AWS_ACCESS_KEY_ID=local
+      - AWS_SECRET_ACCESS_KEY=local
+      - AWS_DEFAULT_REGION=us-west-2
+    depends_on:
+      - dynamodb-local
+    
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./docker/dynamodb:/home/dynamodblocal/data"
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"

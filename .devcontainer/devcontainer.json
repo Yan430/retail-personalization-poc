@@ -1,21 +1,49 @@
 {
   "name": "Yan's Personalization Lab",
-  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm", 
-  "dockerComposeFile": "docker-compose.yml",
+  "dockerComposeFile": "../docker-compose.yml",
   "service": "app",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "workspaceFolder": "/workspaces/DynamoDB",
+  
   "features": {
     "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-        "version": "latest",
-        "moby": false
+      "version": "latest",
+      "moby": false
     }
   },
+
+  // Ensures your Ubuntu user ID matches the container user to avoid permission issues
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+
   "forwardPorts": [8000, 8501],
   "portsAttributes": {
+    "8000": {
+      "label": "DynamoDB Local",
+      "onAutoForward": "ignore"
+    },
     "8501": {
       "label": "Streamlit UI",
       "onAutoForward": "openPreview"
     }
   },
-  "postCreateCommand": "pip install -r requirements.txt"
+
+  // Combined setup: Installs dependencies and ensures a local data dir exists
+  "postCreateCommand": "mkdir -p docker/dynamodb && pip install -r requirements.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "k--kato.intellij-idea-keybindings",
+        "ms-azuretools.vscode-docker",
+        "amazonwebservices.aws-toolkit-vscode"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.formatOnSave": true
+      }
+    }
+  }
 }
